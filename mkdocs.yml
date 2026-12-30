@@ -1,0 +1,82 @@
+site_name: WordCraft for Python
+site_description: Build, edit, convert and inspect Word documents from Python with the WordCraft engine.
+site_url: https://rahebsaeed.github.io/wordcraft-python/
+repo_url: https://github.com/rahebsaeed/wordcraft-python
+repo_name: rahebsaeed/wordcraft-python
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Guide:
+      - Installation: guide/installation.md
+      - Quickstart: guide/quickstart.md
+      - Metadata: guide/metadata.md
+      - Commands and batches: guide/commands.md
+      - Saving, PDFs and images: guide/output.md
+  - API reference:
+      - Overview: api/index.md
+      - Client: api/client.md
+      - Document: api/document.md
+      - Properties: api/properties.md
+      - Models: api/models.md
+      - Units and colours: api/units.md
+      - Errors: api/errors.md
+      - Transport: api/transport.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+plugins:
+  - search
+  - mkdocstrings:
+      default_handler: python
+      handlers:
+        python:
+          paths: [src]
+          options:
+            docstring_style: google
+            show_root_heading: true
+            show_root_full_path: false
+            show_symbol_type_heading: true
+            show_symbol_type_toc: true
+            members_order: source
+            separate_signature: true
+            show_signature_annotations: true
+            signature_crossrefs: true

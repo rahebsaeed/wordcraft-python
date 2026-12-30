@@ -1,0 +1,5 @@
+include LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md README.md mkdocs.yml
+recursive-include docs *.md *.yml
+recursive-include examples *.py
+recursive-include tools *.py
+recursive-include licenses *
