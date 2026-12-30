@@ -100,3 +100,8 @@ an installed wheel with `tools/wheel_smoke.py` and validate generated documents 
 typing, tests and a strict documentation build on Linux, macOS and Windows for Python
 3.10–3.13 (without an engine; engine integration tests run when a wheel or `WORDCRAFT_CLI`
 is available).
+
+Release artifacts (the platform wheel and source distribution) are attached to a GitHub
+release. The `Publish to PyPI` workflow publishes those attached artifacts using PyPI
+trusted publishing (workflow `publish.yml`, environment `pypi`) when run manually with
+the release tag.
