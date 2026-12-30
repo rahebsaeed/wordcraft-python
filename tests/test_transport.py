@@ -107,10 +107,13 @@ def test_resolve_cli_makes_bundled_binary_executable(tmp_path: Path) -> None:
     assert os.access(bundled, os.X_OK)
 
 
-def test_resolve_cli_resolves_bare_name_against_path(tmp_path: Path) -> None:
+def test_resolve_cli_resolves_bare_name_against_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     bindir = tmp_path / "bin"
     bindir.mkdir()
-    target = _make_executable(bindir / "my-wordcraft")
+    filename = "my-wordcraft.exe" if os.name == "nt" else "my-wordcraft"
+    if os.name == "nt":
+        monkeypatch.setenv("PATHEXT", ".EXE")
+    target = _make_executable(bindir / filename)
     env = {"PATH": str(bindir)}
 
     assert resolve_cli("my-wordcraft", env=env, package_dir=tmp_path / "none") == target
